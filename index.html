@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>说课陪练——教师职称评审实战排练舱</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#F6F7F9; color:#1F2329; line-height:1.6; }
+  header { background:#FFFFFF; border-bottom:1px solid #E3E5E8; padding:14px 32px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  header h1 { font-size:20px; font-weight:600; color:#0F4C81; }
+  .stepper { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .step { font-size:13px; padding:4px 12px; border-radius:16px; background:#F1EFE8; color:#6B6B66; border:1px solid #E3E5E8; }
+  .step.active { background:#0F4C81; color:#FFFFFF; }
+  .step.done { background:#DFF0E4; color:#2E7D46; }
+  main { max-width:960px; margin:24px auto 60px; padding:0 24px; }
+  .stage { display:none; }
+  .stage.active { display:block; }
+  .card { background:#FFFFFF; border:1px solid #E3E5E8; border-radius:12px; padding:28px 32px; margin-bottom:20px; }
+  .card h2 { font-size:22px; font-weight:600; margin-bottom:6px; color:#1F2329; }
+  .card h3 { font-size:17px; font-weight:600; margin:18px 0 6px; color:#1F2329; }
+  .card .sub { color:#6B6B66; font-size:14px; margin-bottom:18px; }
+  .badge { display:inline-block; background:#EAF2FB; color:#0F4C81; font-size:13px; padding:2px 10px; border-radius:12px; margin-right:8px; font-weight:400; }
+  .ticket { background:#F8FAFC; border:1px dashed #B9C6D4; border-radius:10px; padding:20px 24px; margin-bottom:18px; }
+  .ticket .topic { font-size:24px; font-weight:700; color:#0F4C81; margin-bottom:10px; }
+  .ticket .label { font-size:14px; font-weight:600; color:#2E5E8E; margin:10px 0 4px; }
+  .ticket .req { font-size:15px; color:#333; }
+  .btn { display:inline-block; border:none; cursor:pointer; font-size:16px; padding:10px 22px; border-radius:8px; margin:6px 8px 0 0; background:#F1EFE8; color:#444; }
+  .btn:hover { filter:brightness(0.97); }
+  .btn.primary { background:#0F4C81; color:#FFF; }
+  .btn.warn { background:#C0392B; color:#FFF; }
+  .btn.green { background:#2E7D46; color:#FFF; }
+  .btn.rec { background:#C0392B; color:#FFF; }
+  .btn:disabled { opacity:0.45; cursor:not-allowed; }
+  .timer { font-size:56px; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; color:#1F2329; margin:10px 0 4px; }
+  .timer.warn { color:#E67E22; }
+  .timer.danger { color:#C0392B; }
+  .timer-row { text-align:center; }
+  .timer-state { font-size:13px; color:#8A8D93; text-align:center; margin-bottom:8px; }
+  .checklist { display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; margin:14px 0; }
+  .checklist label { font-size:15px; display:flex; gap:8px; align-items:flex-start; cursor:pointer; line-height:1.45; }
+  .checklist .hint { display:block; font-size:12px; color:#8A8D93; }
+  textarea { width:100%; min-height:120px; font-size:15px; padding:12px; border:1px solid #D5D9DE; border-radius:8px; resize:vertical; font-family:inherit; line-height:1.7; }
+  .transcript { background:#F8FAFC; border:1px solid #E3E5E8; border-radius:8px; padding:14px; min-height:150px; font-size:16px; margin:12px 0; white-space:pre-wrap; line-height:1.8; }
+  .transcript:focus { outline:2px solid #0F4C81; background:#FFFFFF; }
+  .transcript:empty::before { content:attr(data-ph); color:#9AA0A6; }
+  .mic-dot { display:inline-block; width:11px; height:11px; border-radius:50%; background:#FFFFFF; margin-right:8px; }
+  .mic-dot.on { animation:blink 1.1s infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+  .tip { background:#FFF8E6; border:1px solid #F0D9A6; color:#7A5B12; font-size:14px; padding:10px 14px; border-radius:8px; margin:12px 0; line-height:1.6; }
+  .tip.info { background:#EAF2FB; border-color:#BFD8F0; color:#1C4E7C; }
+  .bubble { background:#F4E9E4; border-radius:12px; padding:14px 18px; margin:10px 0; font-size:16px; max-width:92%; }
+  .bubble .who { font-size:13px; color:#8E5B3F; font-weight:600; margin-bottom:4px; }
+  .answer-box { margin:8px 0 16px 0; }
+  table.rubric { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  table.rubric th, table.rubric td { border:1px solid #E3E5E8; padding:8px 10px; text-align:left; vertical-align:top; }
+  table.rubric th { background:#F1F4F7; }
+  .bar { background:#EEF0F2; border-radius:6px; height:10px; width:110px; display:inline-block; vertical-align:middle; margin-left:8px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:#2E7D46; }
+  .score-num { font-weight:700; }
+  .score-good { color:#2E7D46; } .score-mid { color:#B7791F; } .score-low { color:#C0392B; }
+  .meta-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:12px 0; }
+  .meta-grid .m { background:#F1F4F7; border-radius:8px; padding:12px; text-align:center; }
+  .meta-grid .m .v { font-size:22px; font-weight:700; color:#0F4C81; }
+  .meta-grid .m .k { font-size:13px; color:#6B6B66; }
+  .note { font-size:13px; color:#8A8D93; margin-top:14px; }
+  .file-row { font-size:14px; color:#6B6B66; margin:10px 0; }
+  footer { text-align:center; color:#9AA0A6; font-size:13px; padding:16px; }
+  .hidden { display:none !important; }
+  audio { width:100%; margin:8px 0; }
+  #toast { position:fixed; left:50%; transform:translateX(-50%); top:74px; background:#1F2329; color:#FFF; font-size:15px; padding:10px 22px; border-radius:10px; z-index:999; box-shadow:0 6px 24px rgba(0,0,0,.22); }
+  #errbar { position:fixed; left:0; right:0; bottom:0; background:#C0392B; color:#FFF; font-size:13px; padding:8px 14px; z-index:998; font-family:Consolas,monospace; }
+  @media print { header .stepper, .btn, footer, .no-print, #toast, #errbar { display:none !important; } body{background:#FFF;} .card{border:none;padding:10px 0;} .stage{display:none !important;} .stage.active{display:block !important;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>说课陪练——教师职称评审实战排练舱 <span id="aiBadge" class="badge" style="background:#F1EFE8;color:#6B6B66;">检测中…</span></h1>
+  <div class="stepper" id="stepper">
+    <span class="step" data-s="home">开始</span><span class="step" data-s="draw">① 抽题</span><span class="step" data-s="prep">② 限时备课</span><span class="step" data-s="speech">③ 无生说课</span><span class="step" data-s="defense">④ 评委答辩</span><span class="step" data-s="report">⑤ 复盘报告</span>
+  </div>
+</header>
+<main>
+
+<section class="stage active" id="stage-home">
+  <div class="card" style="text-align:center; padding:52px 32px;">
+    <h2 style="font-size:32px;">说课陪练</h2>
+    <p style="font-size:18px; color:#6B6B66; margin:10px 0 24px;">教师职称评审实战排练舱 · 还原真实评审流程：抽题 → 限时备课 → 无生说课 → 评委答辩 → 复盘报告</p>
+    <button class="btn primary" style="font-size:20px; padding:14px 48px;" onclick="go('draw')">开始模拟</button>
+    <div class="tip info" style="text-align:left; max-width:660px; margin:24px auto 0;">
+      <b>两个输入通道，任选其一：</b><br>
+      ① <b>录音</b>——点“开始录音”，对着麦克风讲，停下来可回听（只存在本机，用于复盘）。<br>
+      ② <b>文字</b>——点进说课文本框，按 <b>Win + H</b> 打开系统语音听写，边说边出字；也可以直接键盘打字。<br>
+      评分与追问以<b>文字</b>为依据，录音用于你回听自己的语气与节奏。
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="stage-draw">
+  <div class="card">
+    <h2>① 现场抽题</h2>
+    <p class="sub">模拟真实评审题签：只呈现主题、课标要求与学业要求（信息科技学科不按教材抽题，以课标为依据）</p>
+    <div class="ticket" id="ticket"></div>
+    <button class="btn" onclick="drawTopic()">重新抽取</button>
+    <button class="btn primary" onclick="go('prep')">进入备课</button>
+  </div>
+</section>
+
+<section class="stage" id="stage-prep">
+  <div class="card">
+    <h2>② 限时备课（30 分钟）</h2>
+    <p class="sub">真实评审中，备课室发放说课纸，可写说课稿；下方提纲支架来自真实评审板书要点——请挑重点</p>
+    <div class="timer-row">
+      <div class="timer" id="prepTimer">30:00</div>
+      <div class="timer-state" id="prepState">未开始</div>
+      <button class="btn primary" onclick="ctl('prep','start')">开始计时</button>
+      <button class="btn" onclick="ctl('prep','pause')">暂停</button>
+      <button class="btn" onclick="go('speech')">跳过</button>
+      <button class="btn green" onclick="finish('prep')">完成备课，进入说课</button>
+    </div>
+    <h3>说课提纲支架（勾选提示，挑重点讲） <span id="checkCount" class="badge">已勾选 0 / 12</span></h3>
+    <div class="checklist" id="checklist"></div>
+    <h3>说课稿草稿（自动保存）</h3>
+    <textarea id="prepDraft" placeholder="可在此写说课提纲或说课稿……"></textarea>
+  </div>
+</section>
+
+<section class="stage" id="stage-speech">
+  <div class="card">
+    <h2>③ 无生说课（15 分钟）</h2>
+    <p class="sub">对屏幕口头完成说课；录音留存用于回听，说课文本用于评委追问与报告评分</p>
+    <div class="timer-row">
+      <div class="timer" id="speechTimer">15:00</div>
+      <div class="timer-state" id="speechState">未开始</div>
+      <button class="btn primary" onclick="ctl('speech','start')">开始计时</button>
+      <button class="btn" onclick="ctl('speech','pause')">暂停计时</button>
+      <button class="btn rec" id="recBtn" onclick="toggleRecord('speech')"><span class="mic-dot"></span>开始录音</button>
+    </div>
+    <div id="speechTip" class="tip hidden"></div>
+    <audio id="audioSpeech" class="hidden" controls></audio>
+    <h3>说课文本 <span class="badge">点进框内 → 按 Win + H → 直接说，文字自己敲进来</span></h3>
+    <div class="transcript" id="transcript" contenteditable="true" data-ph="点这一块，然后按 Win + H 说话；也可以直接用键盘打字。这段文字是说课评分与评委追问的唯一依据。"></div>
+    <button class="btn" onclick="importDraft()">导入备课草稿</button>
+    <button class="btn" onclick="clearTranscript()">清空重写</button>
+    <div class="file-row">录音打不开？可用手机/录音笔录好后在此选文件，报告里照样能回听：
+      <input type="file" accept="audio/*" onchange="attachAudio('speech', this)">
+    </div>
+    <button class="btn green" onclick="finish('speech')">完成说课，进入答辩</button>
+  </div>
+</section>
+
+<section class="stage" id="stage-defense">
+  <div class="card">
+    <h2>④ 评委答辩（15 分钟）</h2>
+    <p class="sub">评委基于你的说课实录提问——现场设计与教案不同属正常情况，讲清依据即可</p>
+    <div class="timer-row">
+      <div class="timer" id="defenseTimer">15:00</div>
+      <div class="timer-state" id="defenseState">未开始</div>
+      <button class="btn primary" onclick="ctl('defense','start')">开始计时</button>
+      <button class="btn" onclick="ctl('defense','pause')">暂停计时</button>
+      <button class="btn rec" id="recBtnB" onclick="toggleRecord('defense')"><span class="mic-dot"></span>开始录音</button>
+    </div>
+    <div class="tip hidden" id="defenseTip"></div>
+    <audio id="audioDefense" class="hidden" controls></audio>
+    <div class="file-row">录音打不开？可先用手机录好再选文件：
+      <input type="file" accept="audio/*" onchange="attachAudio('defense', this)">
+    </div>
+    <div id="defenseArea"></div>
+    <button class="btn green" onclick="finish('defense')">完成答辩，查看复盘报告</button>
+  </div>
+</section>
+
+<section class="stage" id="stage-report">
+  <div class="card" id="reportCard"></div>
+</section>
+
+</main>
+<footer>本作品由骨干教师培训 × 首师大人工智能培训黑客松团队开发 · AI 反馈仅供练习参考，以真实评委标准为准</footer>
+
+<script>
+/* ===== 全局兜底：任何脚本错误都显示在页面底部，不再静默失败 ===== */
+window.onerror = function(msg, src, line){
+  var b = document.getElementById('errbar');
+  if(!b){ b = document.createElement('div'); b.id = 'errbar'; document.body.appendChild(b); }
+  b.textContent = '页面出错：' + msg + '（第 ' + line + ' 行）—— 请截图给开发者';
+  return false;
+};
+function toast(msg, ms){
+  var t = document.getElementById('toast');
+  if(!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toast._h);
+  toast._h = setTimeout(function(){ t.classList.add('hidden'); }, ms || 2600);
+}
+
+/* ===== 智能模式：探测本地代理，失败则静默退回规则引擎 ===== */
+var AI_MODE = false;
+var AI_READY = new Promise(function(resolve){
+  try{
+    var ctrl = new AbortController();
+    var h = setTimeout(function(){ ctrl.abort(); }, 1500);
+    fetch('/api/mentor/ping', { signal: ctrl.signal })
+      .then(function(r){ clearTimeout(h); return r.ok ? r.json() : null; })
+      .then(function(j){
+        AI_MODE = !!(j && j.ok);
+        var b = document.getElementById('aiBadge');
+        if(b){
+          b.textContent = AI_MODE ? '智能版 · ' + (j.model || '大模型') : '规则版 · 离线可用';
+          b.style.background = AI_MODE ? '#DFF0E4' : '#F1EFE8';
+          b.style.color = AI_MODE ? '#2E7D46' : '#6B6B66';
+          b.title = AI_MODE ? '本地代理已就绪，追问与复盘由大模型生成' : '未检测到本地代理，使用内置规则引擎；功能完整';
+        }
+        resolve();
+      })
+      .catch(function(){
+        var b = document.getElementById('aiBadge');
+        if(b){ b.textContent = '规则版 · 离线可用'; b.title = '双击打开时为零依赖规则版，功能完整'; }
+        resolve();
+      });
+  }catch(e){ resolve(); }
+});
+async function callMentor(kind, payload){
+  await AI_READY;
+  if(!AI_MODE) return null;
+  var ctrl = new AbortController();
+  var h = setTimeout(function(){ ctrl.abort(); }, 13000);
+  try{
+    var r = await fetch('/api/mentor', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ kind: kind }, payload)),
+      signal: ctrl.signal
+    });
+    if(!r.ok) return null;
+    var j = await r.json();
+    return (j && j.ok && j.data) ? j.data : null;
+  }catch(e){ return null; }
+  finally{ clearTimeout(h); }
+}
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ===== 题库（15 题，依据义务教育信息科技课程标准第四学段） ===== */
+var QUESTION_BANK = [
+  { id:"Q7-T1", topic:"探秘互联网的前世今生", module:"互联网应用与创新",
+    contentReqs:["通过在线活动，分析互联网应用的特征，认识到互联网对社会发展的创新价值和潜力。"],
+    academicReq:["能根据学习和任务的需要，通过搜索引擎、社交媒体、短视频和协同写作等互联网工具或平台，进行较精准的信息搜索、沟通交流、协作，并贡献有价值的数据和资源。"],
+    hot:["互联网给你的学生学习方式带来了哪些具体改变？请举例说明。","“没有网络安全就没有国家安全”，你如何渗透这一观念？"] },
+  { id:"Q7-T2", topic:"巧用互联网", module:"互联网应用与创新",
+    contentReqs:["能够根据学习和交流的需要，使用互联网搜索、选择、管理并贡献有价值的数据和资源，能够创建具有特色的作品。"],
+    academicReq:["能根据学习和任务的需要，进行较精准的信息搜索、沟通交流、协作，并贡献有价值的数据和资源。"],
+    hot:["“贡献有价值的数据和资源”在课堂中如何落实？如何评价学生贡献的质量？","这一课如何避免变成单纯的软件操作课？"] },
+  { id:"Q7-T3", topic:"探秘网络原理和功能", module:"互联网应用与创新",
+    contentReqs:["初步了解互联网协议，知道网络中数据的编码、传输和呈现的原理。"],
+    academicReq:["知道在常见应用中，如何编码、组织、传递、接收及验证网络数据。","能从现实应用中体会互联网是如何将复杂的远程数据传输和通信等问题逐步化简为分解、编码、传输和重新组合等一系列规则（协议）的。"],
+    hot:["如何用学生可理解的方式讲清“协议”的作用？你会设计什么类比或活动？","TCP/IP 分层思想对培养学生计算思维有什么价值？"] },
+  { id:"Q7-T4", topic:"初识网页编码", module:"互联网应用与创新",
+    contentReqs:["了解常用互联网应用中数据的构成，能够使用适当的数字化工具对网页进行编辑和发布。"],
+    academicReq:["学会使用网页编辑工具、在线写作工具等创建网络文档。"],
+    hot:["网页编码教学如何体现“编码”这条课标逻辑主线，而不是只学工具？","学生的网页作品如何评价？评价量规怎么设计？"] },
+  { id:"Q7-T5", topic:"“互联网+”新应用", module:"互联网应用与创新",
+    contentReqs:["在“互联网+”情境中，体验在线学习、生活和交流的新模式，合理应用互联网提高学习与生活质量。","通过在线活动，分析互联网应用的特征，认识到互联网对社会发展的创新价值和潜力。"],
+    academicReq:["熟练利用在线课堂进行线上学习与交流，体验在线学习与生活的新模式。"],
+    hot:["“互联网+”对未来数字经济的意义，如何讲得让初中生有感受？","在线学习新模式的教学中如何防止学生注意力游离？"] },
+  { id:"Q7-T6", topic:"“互联网+”新技术", module:"互联网应用与创新",
+    contentReqs:["了解云存储、云计算的原理，能够使用网盘进行数据备份，认识到互联网带来的新媒体、新社交、新资源对学习和生活的影响。"],
+    academicReq:["知道在常见应用中，如何编码、组织、传递、接收及验证网络数据。"],
+    hot:["大数据、云计算、人工智能三个概念对初中生都很抽象，你用什么一条主线把它们串起来？","这一单元与九年级人工智能模块如何衔接铺垫？"] },
+  { id:"Q7-T7", topic:"互联网安全", module:"互联网应用与创新",
+    contentReqs:["使用互联网应用时，能够利用用户标识、密码和身份验证等措施做好基本防护，会使用加密软件对重要数据和个人信息进行加密保护。"],
+    academicReq:["在互联网应用中，知道如何注册或更改用户信息、设置合理的安全密码，具备识别网络谣言和不良数据的基本能力。"],
+    hot:["密码安全、身份验证这类知识如何设计成学生愿意参与的活动，而不是说教？","如何在这一单元体现思政引领与总体国家安全观？"] },
+  { id:"Q7-T8", topic:"向世界展示中国智造", module:"跨学科主题·互联智能设计",
+    contentReqs:["综合运用不同媒介和社交媒体的表现方式，研究与对比不同数字化表现方式的功能和价值，创造性地完成跨学科学习任务。"],
+    academicReq:["本主题综合运用信息科技、语文、英语、艺术等知识，让学生充满创意地完成该学习活动任务。"],
+    hot:["跨学科主题学习中，信息科技学科的本体价值如何保证不被其他学科稀释？","小组合作中如何设计分工与评价，避免“搭便车”？"] },
+  { id:"Q7-T8B", topic:"向世界介绍我的学校", module:"跨学科主题·互联智能设计",
+    contentReqs:["通过编写学校互联网百科词条、创作学校相册、拍摄学校创意短视频、创建运维学校社交媒体、发布学校网页等多种方式介绍自己的学校。"],
+    academicReq:["本主题综合运用信息科技、语文、英语、艺术等知识，让学生充满创意地完成该学习活动任务。"],
+    hot:["课标主题与教材改编主题的关系，你在教学实施中如何取舍？","学校社交媒体运维涉及学生出镜与隐私，你如何做好合规设计？"] },
+  { id:"Q8-T1", topic:"撰写物联网调查报告", module:"物联网实践与探索",
+    contentReqs:["通过实例感受万物互联的场景，知道物联网与互联网的异同，认识到物联网的普及对学习和生活的影响。","通过对身边真实应用场景中物联网的分析，认识物联网实现万物互联的基本原理。"],
+    academicReq:["能理解万物互联的含义，知道物联网协同互联网使实时定位、远程监控、分享众筹等新型服务和应用成为可能。"],
+    hot:["物联网与互联网的异同，学生最容易混淆哪个点？你如何突破？","如果没有实物设备，你如何让学生“感受”万物互联？"] },
+  { id:"Q8-T2", topic:"基于物联网的环境监测", module:"物联网实践与探索",
+    contentReqs:["通过对身边真实应用场景中物联网的分析，认识物联网实现万物互联的基本原理。","自觉遵守物联网实验的操作规程，会使用实验设备搭建物联系统原型，并能通过实验平台读取、发送、接收、汇集和使用数据。"],
+    academicReq:["根据学习任务的需要和可用的实验设备，设计并搭建具有数据采集、实时传输和简单控制功能的简易物联系统。","能通过智能终端或编写程序，读取并处理含有物联功能设备中的数据，并进行适当反馈或控制。"],
+    hot:["数据“采集—传输—处理—反馈”链条中，你认为学生最难理解哪一环？","实验课的纪律与操作规程如何落实？设备不足时如何组织分组？"] },
+  { id:"Q8-T3", topic:"智能教室系统设计", module:"物联网实践与探索",
+    contentReqs:["通过简易物联系统的设计与搭建，探索物联网中数据采集、处理、反馈控制等基本功能，体验物联网、大数据及人工智能的关系。"],
+    academicReq:["能通过智能终端或编写程序，读取并处理含有物联功能设备中的数据，并进行适当反馈或控制。"],
+    hot:["创新应用如何平衡“模仿搭建”与“原创设计”？学生差异大怎么办？","这一单元包含语音识别等 AI 元素，如何讲清物联网与人工智能的关系？"] },
+  { id:"Q8-T4", topic:"物联网安全", module:"物联网实践与探索",
+    contentReqs:["了解身边的物联设备及其对塑造网络虚拟身份的作用，有意识地保护个人隐私，进行安全防护。","了解物联网中发展自主可控技术的意义，了解自主可控生态体系对我国国家安全的重要作用。"],
+    academicReq:["认识物联网中自主可控技术的重要作用。","在物联网应用中，知道数据安全防护的常用方法和策略，保护个人隐私，尊重他人隐私。"],
+    hot:["“自主可控”对初中生是比较抽象的概念，你用什么案例让学生理解？","校园一卡通案例涉及学生个人信息，教学中如何做好隐私保护示范？"] },
+  { id:"Q8-T5", topic:"远程监控植物生长", module:"跨学科主题·互联智能设计",
+    contentReqs:["通过简易物联系统的设计与搭建，探索物联网中数据采集、处理、反馈控制等基本功能。","综合运用多学科知识开展基于物联网的长周期观测与调控项目。"],
+    academicReq:["能通过智能终端或编写程序，读取并处理含有物联功能设备中的数据，并进行适当反馈或控制。"],
+    hot:["长周期跨学科项目如何保持学生持续投入？","数据分析部分与数学学科的边界如何把握？"] },
+  { id:"Q8-T5B", topic:"在线数字气象站", module:"跨学科主题·互联智能设计",
+    contentReqs:["以“物联网实践与探索”为核心知识设计，综合运用信息科技、数学、地理等学科知识，开展基于物联网的气象观测与数据分析。"],
+    academicReq:["能通过智能终端或编写程序，读取并处理含有物联功能设备中的数据，并进行适当反馈或控制。"],
+    hot:["气象站项目中传感器数据误差如何引导学生分析？","六课时长周期项目的评价如何设计？"] }
+];
+
+var GENERIC_QUESTIONS = [
+  "我看到你现场设计的课堂环节与教材、教案中的设计并不完全一致，你为什么要这样设计这节课？",
+  "你们学校的信息科技课程是怎样开展的？每周课时多少？有没有社团或其他补充形式？",
+  "学生对这节课的哪个部分最感兴趣？你是怎么知道的？",
+  "如何在信息科技课堂中体现思政引领？",
+  "这节课的学习评价是怎么设计的？你如何判断学生达成了目标？",
+  "如果上课时设备出现故障，你的备用方案是什么？"
+];
+
+var CHECKLIST = [
+  ["单元设计意图","为什么教这个单元，指向什么素养"],
+  ["单元内容分析","单元在课标与教材中的位置"],
+  ["学习者分析（单元）","已有基础与可能困难"],
+  ["单元学习目标与重难点","单元层面目标，2~3 条"],
+  ["单元整体教学思路","单元主线与课时分配"],
+  ["本课教学内容分析","本课时内容与前后课关系"],
+  ["学习者分析（本课）","本课起点与障碍点"],
+  ["学习目标设计","可观察、可评价的行为动词"],
+  ["学习重难点","确定依据与突破策略"],
+  ["学习评价设计","评价方式与达成判断"],
+  ["教学环节设计","环节、时间、学生活动、教师活动"],
+  ["教学反思","预设问题与改进方向"]
+];
+
+var RUBRIC_A = [
+  { id:"A1", name:"教材与课标分析", w:10, keys:["课标","学业要求","教材","单元","地位","逻辑主线"] },
+  { id:"A2", name:"学情分析", w:10, keys:["学情","学生已有","认知","起点","基础","兴趣","七年级","八年级"] },
+  { id:"A3", name:"教学目标与重难点", w:15, keys:["教学目标","重难点","重点","难点","信息意识","计算思维","数字化学习","信息社会责任","素养"] },
+  { id:"A4", name:"教法学法", w:10, keys:["情境","任务驱动","小组","合作","探究","自主","项目","演示"] },
+  { id:"A5", name:"教学过程设计", w:25, keys:["导入","环节","活动","任务","评价","练习","总结","作业","提问"] },
+  { id:"A6", name:"板书设计", w:10, keys:["板书"] },
+  { id:"A7", name:"教师素养与表达", w:15, keys:[] },
+  { id:"A8", name:"理念创新与学科特色", w:15, keys:["思政","安全","自主可控","创新","真实情境","跨学科","伦理","国家安全","数字公民"] }
+];
+var RUBRIC_B = [
+  { id:"B1", name:"观点正确与论证", w:20, keys:["因为","所以","依据","课标","学情","原因","基于"] },
+  { id:"B2", name:"思维品质与应变", w:20, keys:["如果","可以","另一种","优化","调整","还可以"] },
+  { id:"B3", name:"课程实施与教学实情", w:20, keys:["课时","每周","开设","社团","兴趣","学生","学校","班级"] },
+  { id:"B4", name:"理念与思政引领", w:15, keys:["思政","价值观","国家安全","自主可控","伦理","责任","网络强国"] },
+  { id:"B5", name:"言语表达与教态", w:15, keys:[] },
+  { id:"B6", name:"教学评价与反思", w:15, keys:["评价","反思","不足","改进","达成","反馈"] }
+];
+
+var state = {
+  topic: null, transcript: "", questions: [], defenseTopicId: "",
+  used: { prep:0, speech:0, defense:0 },
+  audio: { speech:"", defense:"" }
+};
+
+/* ===== 计时器：与录音彻底解耦，进入页面就能跑 ===== */
+function makeTimer(id, totalSec, label){
+  var remain = totalSec, running = false, handle = null, onEnd = null;
+  var elT = document.getElementById(id);
+  var elS = document.getElementById(id.replace('Timer','State'));
+  var keyName = id === 'prepTimer' ? 'prep' : (id === 'speechTimer' ? 'speech' : 'defense');
+
+  function fmt(n){
+    var m = Math.floor(n/60), s = n % 60;
+    return (m<10?'0':'') + m + ':' + (s<10?'0':'') + s;
+  }
+  function render(){
+    if(!elT) return;
+    elT.textContent = fmt(remain);
+    elT.className = 'timer' + (remain<=60 ? ' danger' : (remain<=300 ? ' warn' : ''));
+    if(elS){
+      elS.textContent = running ? (label + '倒计时进行中……')
+        : (remain === totalSec ? '未开始（点“开始计时”）' : (remain<=0 ? '时间到' : '已暂停，还剩 ' + fmt(remain)));
+    }
+  }
+  function tick(){
+    if(!running) return;
+    remain--;
+    state.used[keyName] = totalSec - remain;
+    render();
+    if(remain <= 0){
+      running = false; clearInterval(handle); render();
+      if(typeof onEnd === 'function') onEnd();
+    }
+  }
+  render();
+  return {
+    start: function(){
+      if(running) return;
+      if(remain <= 0) remain = totalSec;
+      running = true; clearInterval(handle); handle = setInterval(tick, 1000); render();
+    },
+    pause: function(){ running = false; clearInterval(handle); render(); },
+    setEnd: function(fn){ onEnd = fn; },
+    get running(){ return running; },
+    get remain(){ return remain; },
+    get used(){ return totalSec - remain; }
+  };
+}
+
+var timers = {
+  prep:    makeTimer('prepTimer', 30*60, '备课'),
+  speech:  makeTimer('speechTimer', 15*60, '说课'),
+  defense: makeTimer('defenseTimer', 15*60, '答辩')
+};
+timers.prep.setEnd(function(){ toast('备课时间到，自动进入说课'); go('speech'); });
+timers.speech.setEnd(function(){
+  toast('说课时间到，自动进入答辩'); stopRecord('speech'); go('defense');
+});
+timers.defense.setEnd(function(){
+  toast('答辩时间到，正在生成复盘报告'); stopRecord('defense'); go('report');
+});
+
+function ctl(which, action){
+  var t = timers[which];
+  if(!t){ toast('计时器未就绪：' + which); return; }
+  if(action === 'start') t.start(); else t.pause();
+}
+
+/* ===== 阶段切换：先切页面、再跑该页逻辑，逻辑出错也不影响跳转 ===== */
+var ORDER = ['home','draw','prep','speech','defense','report'];
+function go(stage){
+  var target = document.getElementById('stage-' + stage);
+  if(!target){ toast('找不到页面：' + stage); return; }
+
+  document.querySelectorAll('.stage').forEach(function(s){ s.classList.remove('active'); });
+  target.classList.add('active');
+  var cur = ORDER.indexOf(stage);
+  document.querySelectorAll('#stepper .step').forEach(function(el){
+    var i = ORDER.indexOf(el.dataset.s);
+    el.classList.toggle('active', i === cur);
+    el.classList.toggle('done', i < cur);
+  });
+  window.scrollTo(0, 0);
+
+  try{
+    if(stage === 'draw' && !state.topic) drawTopic();
+    if(stage === 'defense') startDefense();
+    if(stage === 'report') buildReport();
+  }catch(e){
+    toast('页面已切换，但内容生成出错：' + e.message);
+    if(window.console) console.error(e);
+  }
+}
+
+function drawTopic(){
+  state.topic = QUESTION_BANK[Math.floor(Math.random()*QUESTION_BANK.length)];
+  renderTicket();
+}
+function renderTicket(){
+  var t = state.topic;
+  var box = document.getElementById('ticket');
+  if(!t){ box.textContent = '（未抽到题，请点“重新抽取”）'; return; }
+  box.innerHTML =
+    '<div class="topic">' + t.topic + '</div>' +
+    '<div class="label">课标要求</div>' + t.contentReqs.map(function(r){ return '<div class="req">' + r + '</div>'; }).join('') +
+    '<div class="label">学业要求</div>' + t.academicReq.map(function(r){ return '<div class="req">' + r + '</div>'; }).join('');
+}
+
+/* ===== 备课：清单 + 草稿自动保存 ===== */
+document.getElementById('checklist').innerHTML = CHECKLIST.map(function(c, i){
+  return '<label><input type="checkbox" class="ck"><span>' + (i+1) + '. ' + c[0] +
+         '<span class="hint">' + c[1] + '</span></span></label>';
+}).join('');
+document.querySelectorAll('.ck').forEach(function(el){ el.addEventListener('change', updateCheckCount); });
+function updateCheckCount(){
+  var n = document.querySelectorAll('.ck:checked').length;
+  document.getElementById('checkCount').textContent = '已勾选 ' + n + ' / ' + CHECKLIST.length;
+}
+updateCheckCount();
+
+var draftEl = document.getElementById('prepDraft');
+try{ draftEl.value = localStorage.getItem('shuoke_draft') || ''; }catch(e){}
+draftEl.addEventListener('input', function(){
+  try{ localStorage.setItem('shuoke_draft', draftEl.value); }catch(e){}
+});
+
+/* ===== 说课文本：直接可编辑，Win+H 直接进框 ===== */
+var transcriptEl = document.getElementById('transcript');
+transcriptEl.addEventListener('input', function(){
+  state.transcript = transcriptEl.innerText.replace(/\n{3,}/g, '\n\n').trim();
+});
+transcriptEl.addEventListener('blur', function(){
+  if(!transcriptEl.innerText.trim()) transcriptEl.innerHTML = '';
+});
+function renderTranscript(force){
+  if(!force && document.activeElement === transcriptEl) return;
+  transcriptEl.innerText = state.transcript || '';
+}
+function importDraft(){
+  var d = (draftEl.value || '').trim();
+  if(!d){ toast('备课草稿是空的——先回到②备课环节写几句'); return; }
+  state.transcript = (state.transcript ? state.transcript + '\n' : '') + d;
+  renderTranscript(true);
+  toast('已导入备课草稿');
+}
+function clearTranscript(){
+  state.transcript = ''; renderTranscript(true); toast('已清空');
+}
+
+/* ===== 录音：独立通道，失败也不影响计时和流程 ===== */
+var recorders = {};
+function toggleRecord(kind){
+  var mr = recorders[kind];
+  if(mr && mr.state === 'recording'){ stopRecord(kind); return; }
+
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    showTip(kind, '这个浏览器不支持网页录音（很可能是用文件方式双击打开的）。三条出路：①改用 Edge 或 Chrome 打开；②用手机/录音笔录好后点下方“选文件”导入；③文字直接键盘或 Win + H 输入——计时和报告都不受影响。');
+    return;
+  }
+  showTip(kind, '正在申请麦克风权限，请在浏览器提示里点“允许”……');
+  navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
+    var rec;
+    try{ rec = new MediaRecorder(stream); }
+    catch(e){ showTip(kind, '这个浏览器不支持 MediaRecorder，请改用 Edge 或 Chrome。'); return; }
+
+    var chunks = [];
+    rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = function(){
+      var type = chunks[0] ? chunks[0].type : 'audio/webm';
+      var blob = new Blob(chunks, { type:type });
+      var url = URL.createObjectURL(blob);
+      var audio = document.getElementById(kind === 'speech' ? 'audioSpeech' : 'audioDefense');
+      audio.src = url; audio.classList.remove('hidden');
+      state.audio[kind] = url;
+      stream.getTracks().forEach(function(t){ t.stop(); });
+      showTip(kind, '录音已保存，点上面的播放器可以回听。');
+    };
+    rec.start();
+    recorders[kind] = rec;
+    updateRecUI(kind, true);
+    if(kind === 'speech') startDictation();
+  }).catch(function(err){
+    showTip(kind, '麦克风没打开（' + err.name + '）。按顺序试：①点地址栏左边的锁/麦克风图标改成“允许”，刷新再来；②换 Edge 打开；③用手机录好后点下方“选文件”导入。计时与报告不受影响，文字也可直接键盘或 Win + H 输入。');
+    updateRecUI(kind, false);
+  });
+}
+function stopRecord(kind){
+  var mr = recorders[kind];
+  if(mr && mr.state !== 'inactive'){ try{ mr.stop(); }catch(e){} }
+  updateRecUI(kind, false);
+  if(kind === 'speech') stopDictation();
+}
+function updateRecUI(kind, on){
+  var btn = document.getElementById(kind === 'speech' ? 'recBtn' : 'recBtnB');
+  if(!btn) return;
+  btn.innerHTML = on ? '<span class="mic-dot on"></span>停止录音' : '<span class="mic-dot"></span>开始录音';
+}
+function showTip(kind, msg){
+  var tip = document.getElementById(kind === 'speech' ? 'speechTip' : 'defenseTip');
+  if(tip){ tip.classList.remove('hidden'); tip.textContent = msg; }
+}
+
+/* ===== 浏览器自动转写：国内网络基本不可用，失败静默降级 ===== */
+var recognition = null, dictationBlocked = false, finalText = "";
+function startDictation(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR || dictationBlocked) return;
+  try{
+    recognition = new SR();
+    recognition.lang = 'zh-CN'; recognition.continuous = true; recognition.interimResults = true;
+    recognition.onresult = function(e){
+      var interim = '';
+      for(var i = e.resultIndex; i < e.results.length; i++){
+        if(e.results[i].isFinal) finalText += e.results[i][0].transcript;
+        else interim += e.results[i][0].transcript;
+      }
+      state.transcript = (finalText + interim).trim();
+      renderTranscript(false);
+    };
+    recognition.onerror = function(ev){
+      if(ev.error === 'network' || ev.error === 'service-not-allowed' || ev.error === 'audio-capture' || ev.error === 'not-allowed'){
+        dictationBlocked = true;
+        showTip('speech', '录音正常，但“自动转文字”用不了——该功能要连境外服务器，国内网络不通。文字请点进说课框，按 Win + H 用系统听写，或直接打字，不影响计时与评分。');
+      }
+    };
+    recognition.onend = function(){
+      var mr = recorders.speech;
+      if(mr && mr.state === 'recording' && !dictationBlocked){ try{ recognition.start(); }catch(e){} }
+    };
+    recognition.start();
+  }catch(e){ dictationBlocked = true; }
+}
+function stopDictation(){ if(recognition){ try{ recognition.stop(); }catch(e){} recognition = null; } }
+
+function attachAudio(kind, input){
+  var f = input.files && input.files[0];
+  if(!f) return;
+  var url = URL.createObjectURL(f);
+  var audio = document.getElementById(kind === 'speech' ? 'audioSpeech' : 'audioDefense');
+  audio.src = url; audio.classList.remove('hidden');
+  state.audio[kind] = url;
+  toast('已载入录音，可回听');
+}
+
+/* ===== 完成按钮：不弹 confirm（预览窗口会拦截），一律直接推进 ===== */
+function finish(which){
+  if(which === 'prep'){
+    timers.prep.pause();
+    go('speech');
+    toast('已进入说课环节——点“开始计时”开始 15 分钟倒计时');
+    return;
+  }
+  if(which === 'speech'){
+    stopRecord('speech');
+    timers.speech.pause();
+    if(!state.transcript.trim()){
+      showTip('speech', '还没检测到说课文本：录音不影响流程，但报告评分要靠文字。请点进上面的大框，按 Win + H 说一遍或直接打字。已先带你进入答辩。');
+    }
+    go('defense');
+    toast('已进入答辩环节——点“开始计时”开始 15 分钟倒计时');
+    return;
+  }
+  if(which === 'defense'){
+    stopRecord('defense');
+    timers.defense.pause();
+    go('report');
+    toast('复盘报告已生成');
+  }
+}
+
+/* ===== 答辩提问：同一道题不重复生成，保住已写答案 ===== */
+async function startDefense(){
+  var t = state.topic;
+  if(!t){ toast('还没有抽题，请先回到①抽题'); return; }
+  if(state.defenseTopicId === t.id && state.questions.length) return;
+
+  var qs = [];
+  if(t.hot && t.hot.length > 0) qs.push(t.hot[0]);
+  if(t.hot && t.hot.length > 1) qs.push(t.hot[1]);
+  qs.push(GENERIC_QUESTIONS[0]);
+  var offset = QUESTION_BANK.indexOf(t) % (GENERIC_QUESTIONS.length - 1);
+  qs.push(GENERIC_QUESTIONS[1 + offset]);
+
+  state.questions = qs;
+  state.defenseTopicId = t.id;
+  renderDefenseArea();
+
+  if(!state.transcript.trim()) return;
+  var ai = await callMentor('questions', { topic: {
+    title: t.topic, module: t.module, contentReqs: t.contentReqs, academicReq: t.academicReq
+  }, transcript: state.transcript });
+  if(ai && Array.isArray(ai.questions) && ai.questions.length){
+    var old = state.questions.map(function(q, i){
+      var el = document.getElementById('ans' + i);
+      return el ? el.value : '';
+    });
+    state.questions = ai.questions.slice(0, 4);
+    renderDefenseArea(old);
+    toast('评委追问已依据你的说课实时生成');
+  }
+}
+function renderDefenseArea(oldAnswers){
+  document.getElementById('defenseArea').innerHTML = state.questions.map(function(q, i){
+    return '<div class="bubble"><div class="who">评委提问 ' + (i+1) + '/' + state.questions.length + '</div>' + esc(q) + '</div>' +
+           '<div class="answer-box"><textarea id="ans' + i + '" placeholder="作答（点这里，按 Win + H 边说边出字，或直接打字）">' +
+           esc(oldAnswers && oldAnswers[i]) + '</textarea></div>';
+  }).join('');
+}
+
+/* ===== 评分与报告 ===== */
+function findEvidence(text, keys){
+  if(!text) return '';
+  var sents = text.split(/[。！？；\n]/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 3; });
+  for(var i = 0; i < sents.length; i++){
+    for(var j = 0; j < keys.length; j++){
+      if(sents[i].indexOf(keys[j]) >= 0) return sents[i];
+    }
+  }
+  return '';
+}
+function scoreDim(dim, text){
+  var matched = [], evidence = [];
+  for(var i = 0; i < dim.keys.length; i++){
+    var k = dim.keys[i];
+    if(text.indexOf(k) >= 0){
+      matched.push(k);
+      var ev = findEvidence(text, [k]);
+      if(ev && evidence.indexOf(ev) < 0) evidence.push(ev);
+    }
+  }
+  var score;
+  if(dim.id === 'A7' || dim.id === 'B5'){
+    var n = text.replace(/\s/g, '').length;
+    score = n > 600 ? 90 : (n > 300 ? 82 : (n > 120 ? 72 : 60));
+  } else {
+    score = 60 + Math.min(35, matched.length * 8);
+  }
+  score = Math.max(55, Math.min(95, score));
+  return { dim:dim, score:Math.round(score), matched:matched, evidence:evidence.slice(0,1) };
+}
+function collectAnswers(){
+  var out = [];
+  state.questions.forEach(function(q, i){
+    var el = document.getElementById('ans' + i);
+    if(el && el.value.trim()) out.push(el.value.trim());
+  });
+  return out.join(' ');
+}
+
+/* ===== 智能报告：模型按量规逐维打分 + GAS 复盘；失败自动回退规则引擎 ===== */
+function renderAIReport(t, ai, speech, answers){
+  var weightA = RUBRIC_A.map(function(d){ return d.w; });
+  var weightB = RUBRIC_B.map(function(d){ return d.w; });
+  var sumA = function(){ var s = 0; (ai.scoresA || []).forEach(function(r, i){ s += (Number(r.score) || 60) * (weightA[i] || 10); }); return Math.round(s / 100); };
+  var sumB = function(){ var s = 0; (ai.scoresB || []).forEach(function(r, i){ s += (Number(r.score) || 60) * (weightB[i] || 10); }); return Math.round(s / 100); };
+  var totalA = sumA(), totalB = sumB();
+  var cls = function(v){ return v >= 85 ? 'score-good' : v >= 70 ? 'score-mid' : 'score-low'; };
+  var bar = function(v){ return '<span class="bar"><i style="width:' + v + '%"></i></span>'; };
+  var rows = function(list, weights){
+    return (list || []).map(function(r, i){
+      var v = Number(r.score) || 60;
+      return '<tr><td>' + esc(r.name || '维度' + (i+1)) + '</td><td>' + (weights[i] || '') + '</td><td class="score-num ' + cls(v) + '">' + v + bar(v) + '</td><td>' + esc(r.evidence || '未观察到') + '</td></tr>';
+    }).join('');
+  };
+  var gas = ai.gas || {};
+  var bullets = function(arr){ return (arr || []).map(function(x){ return '<li style="font-size:15px; margin-bottom:4px;">' + esc(x) + '</li>'; }).join(''); };
+  var audioBlock = '';
+  if(state.audio.speech) audioBlock += '<p style="font-size:15px; margin-top:8px;"><b>说课录音回听：</b></p><audio class="no-print" controls src="' + state.audio.speech + '"></audio>';
+  if(state.audio.defense) audioBlock += '<p style="font-size:15px; margin-top:8px;"><b>答辩录音回听：</b></p><audio class="no-print" controls src="' + state.audio.defense + '"></audio>';
+  var chars = speech.replace(/\s/g, '').length;
+  var mins = Math.max(1, Math.round(state.used.speech / 60));
+
+  document.getElementById('reportCard').innerHTML =
+    '<h2>⑤ 复盘报告</h2>' +
+    '<p class="sub">题目：' + t.topic + '（' + t.module + '） · <span class="badge" style="background:#DFF0E4;color:#2E7D46;">大模型生成 · DeepSeek</span></p>' +
+    audioBlock +
+    '<div class="meta-grid">' +
+      '<div class="m"><div class="v">' + Math.round(state.used.prep / 60) + '</div><div class="k">备课用时（分）</div></div>' +
+      '<div class="m"><div class="v">' + mins + '</div><div class="k">说课用时（分）</div></div>' +
+      '<div class="m"><div class="v">' + chars + '</div><div class="k">说课字数</div></div>' +
+      '<div class="m"><div class="v">' + Math.round(chars / mins) + '</div><div class="k">语速（字/分）</div></div>' +
+    '</div>' +
+    '<h3>说课环节（量表A）· 加权总分 <span class="score-num ' + cls(totalA) + '">' + totalA + '</span>/100</h3>' +
+    '<table class="rubric"><tr><th style="width:20%;">维度</th><th style="width:9%;">权重</th><th style="width:18%;">得分</th><th>原话证据</th></tr>' + rows(ai.scoresA, weightA) + '</table>' +
+    '<h3>答辩环节（量表B）· 加权总分 <span class="score-num ' + cls(totalB) + '">' + totalB + '</span>/100</h3>' +
+    '<table class="rubric"><tr><th style="width:20%;">维度</th><th style="width:9%;">权重</th><th style="width:18%;">得分</th><th>原话证据 / 命中点</th></tr>' + rows(ai.scoresB, weightB) + '</table>' +
+    '<h3>结构化复盘（GAS：收集—分析—总结）</h3>' +
+    '<p style="font-size:15px;"><b>收集：</b>' + esc(gas.gather || '—') + '</p>' +
+    '<p style="font-size:15px;"><b>分析：</b>' + esc(gas.analyze || '—') + '</p>' +
+    '<p style="font-size:15px;"><b>总结：</b></p><ul style="margin:4px 0 10px 22px;">' + bullets(gas.summarize) + '</ul>' +
+    ((ai.inquiry || []).length ? '<p style="font-size:15px;"><b>留给你的追问：</b></p><ul style="margin:4px 0 10px 22px;">' + bullets(ai.inquiry) + '</ul>' : '') +
+    (ai.safety ? '<div class="tip info">' + esc(ai.safety) + '</div>' : '') +
+    '<button class="btn primary no-print" onclick="window.print()">打印/导出报告</button>' +
+    '<button class="btn no-print" onclick="location.reload()">再练一轮</button>' +
+    '<p class="note">评分依据：课标原文 + 地方职称评审说课考核评分表 + 教师资格考试面试大纲。大模型反馈用于自我改进，不构成对个人评判；如网络异常将自动退回规则引擎版本。</p>';
+}
+
+async function buildReport(){
+  var t = state.topic || { topic:'未抽题', module:'—' };
+  var speech = (state.transcript || '').trim();
+  var answers = collectAnswers();
+
+  if(speech){
+    try{
+      var ai = await callMentor('report', {
+        title: t.topic, module: t.module, contentReqs: t.contentReqs, academicReq: t.academicReq,
+        transcript: speech, answers: answers, questions: state.questions
+      });
+      if(ai && ai.scoresA && ai.scoresB && ai.gas){
+        renderAIReport(t, ai, speech, answers);
+        return;
+      }
+    }catch(e){ /* 静默回退到下方规则引擎 */ }
+  }
+
+  var rowsA = RUBRIC_A.map(function(d){ return scoreDim(d, speech); });
+  var rowsB = RUBRIC_B.map(function(d){ return scoreDim(d, speech + ' ' + answers); });
+  var totalA = Math.round(rowsA.reduce(function(s, r){ return s + r.score * r.dim.w; }, 0) / 100);
+  var totalB = Math.round(rowsB.reduce(function(s, r){ return s + r.score * r.dim.w; }, 0) / 100);
+  var chars = speech.replace(/\s/g, '').length;
+  var mins = Math.max(1, Math.round(state.used.speech / 60));
+  var rate = Math.round(chars / mins);
+  var cls = function(v){ return v >= 85 ? 'score-good' : (v >= 70 ? 'score-mid' : 'score-low'); };
+  var bar = function(v){ return '<span class="bar"><i style="width:' + v + '%"></i></span>'; };
+  var weak = rowsA.concat(rowsB).filter(function(r){ return r.score < 75; })
+    .sort(function(a, b){ return a.score - b.score; }).slice(0, 3);
+  var strong = rowsA.concat(rowsB).filter(function(r){ return r.score >= 85; }).slice(0, 2);
+
+  var audioBlock = '';
+  if(state.audio.speech) audioBlock += '<p style="font-size:15px; margin-top:8px;"><b>说课录音回听：</b></p><audio class="no-print" controls src="' + state.audio.speech + '"></audio>';
+  if(state.audio.defense) audioBlock += '<p style="font-size:15px; margin-top:8px;"><b>答辩录音回听：</b></p><audio class="no-print" controls src="' + state.audio.defense + '"></audio>';
+
+  document.getElementById('reportCard').innerHTML =
+    '<h2>⑤ 复盘报告</h2>' +
+    '<p class="sub">题目：' + t.topic + '（' + t.module + '） · <span class="badge">规则引擎生成，供练习参考</span></p>' +
+    audioBlock +
+    '<div class="meta-grid">' +
+      '<div class="m"><div class="v">' + Math.round(state.used.prep / 60) + '</div><div class="k">备课用时（分）</div></div>' +
+      '<div class="m"><div class="v">' + Math.round(state.used.speech / 60) + '</div><div class="k">说课用时（分）</div></div>' +
+      '<div class="m"><div class="v">' + chars + '</div><div class="k">说课字数</div></div>' +
+      '<div class="m"><div class="v">' + rate + '</div><div class="k">语速（字/分）</div></div>' +
+    '</div>' +
+    (chars === 0 ? '<div class="tip">本次没有说课文字，各项得分只反映“完成流程”，不代表真实水平。下一轮请用 Win + H 或键盘把要讲的话说出来，报告才有依据。</div>' : '') +
+    '<h3>说课环节得分（量表A）· 加权总分 <span class="score-num ' + cls(totalA) + '">' + totalA + '</span>/100</h3>' +
+    '<table class="rubric"><tr><th style="width:20%;">维度</th><th style="width:9%;">权重</th><th style="width:18%;">得分</th><th>命中的关键词与依据（你的原话）</th></tr>' +
+    rowsA.map(function(r){
+      return '<tr><td>' + r.dim.name + '</td><td>' + r.dim.w + '</td><td class="score-num ' + cls(r.score) + '">' + r.score + bar(r.score) + '</td><td>' +
+        (r.evidence.length ? '“' + r.evidence[0] + '”' : (r.matched.length ? '命中：' + r.matched.join('、') : '未在说课内容中检测到相关要点')) +
+        '</td></tr>';
+    }).join('') +
+    '</table>' +
+    '<h3>答辩环节得分（量表B）· 加权总分 <span class="score-num ' + cls(totalB) + '">' + totalB + '</span>/100</h3>' +
+    '<table class="rubric"><tr><th style="width:20%;">维度</th><th style="width:9%;">权重</th><th style="width:18%;">得分</th><th>命中关键词</th></tr>' +
+    rowsB.map(function(r){
+      return '<tr><td>' + r.dim.name + '</td><td>' + r.dim.w + '</td><td class="score-num ' + cls(r.score) + '">' + r.score + bar(r.score) + '</td><td>' +
+        (r.matched.length ? r.matched.join('、') : '未检测到') + '</td></tr>';
+    }).join('') +
+    '</table>' +
+    '<h3>复盘（GAS：收集—分析—总结）</h3>' +
+    '<p style="font-size:15px;"><b>下次必须改进（最多 3 条）：</b></p><ul style="font-size:15px; margin:4px 0 10px 22px;">' +
+      (weak.length ? weak.map(function(r){
+        return '<li>' + r.dim.name + '（' + r.score + '分）：说课时请覆盖相关要点' +
+          (r.dim.keys.length ? '，如“' + r.dim.keys.slice(0,4).join('”“') + '”' : '') + '</li>';
+      }).join('') : '<li>整体覆盖良好，建议换一道题再练一轮</li>') +
+    '</ul>' +
+    '<p style="font-size:15px;"><b>保持的优势：</b></p><ul style="font-size:15px; margin:4px 0 10px 22px;">' +
+      (strong.length ? strong.map(function(r){ return '<li>' + r.dim.name + '（' + r.score + '分）</li>'; }).join('') :
+        '<li>完成了完整流程演练——这本身已超过大多数考生</li>') +
+    '</ul>' +
+    '<button class="btn primary no-print" onclick="window.print()">打印/导出报告</button>' +
+    '<button class="btn no-print" onclick="location.reload()">再练一轮</button>' +
+    '<p class="note">评分依据：《中小学教师职称评审说课考核评分表》（地方教育局公开文件）、《教师资格考试面试大纲（中学）》、说课答辩追问触发点。心理安全提示：本报告仅用于自我改进，不构成对个人的评判。</p>';
+}
+
+/* ===== 直接进入某一环节（演示/截图用）：index.html?stage=prep ===== */
+(function(){
+  var m = /[?&]stage=([a-z]+)/.exec(location.search);
+  if(!m) return;
+  var s = m[1];
+  if(ORDER.indexOf(s) < 0) return;
+  if(!state.topic){ state.topic = QUESTION_BANK[0]; renderTicket(); }
+  if(s === 'speech' || s === 'report'){
+    state.transcript = '各位评委好，我说课的题目是《探秘互联网的前世今生》，选自义务教育信息科技课程标准第四学段“互联网应用与创新”模块。' +
+      '一、说教材与课标：本单元对应课标“通过在线活动分析互联网应用特征”的要求，学业要求指向较精准的信息搜索与协作贡献。' +
+      '二、说学情：七年级学生日常已高频使用互联网，但认知停留在“用过”，缺乏对技术原理与社会价值的追问。' +
+      '三、说目标与重难点：重点是以任务驱动梳理互联网发展脉络，难点是理解“连接”带来的社会价值变迁，指向信息意识与信息社会责任素养。' +
+      '四、说教法学法：真实情境导入、任务驱动、小组合作探究，学生自主完成任务单。' +
+      '五、说教学过程：导入用“一封 1998 年的电子邮件”创设情境，新授分三个任务，学生活动 20 分钟，评价嵌入任务单，最后总结并布置分层作业。' +
+      '六、说板书：以时间轴为主线，呈现“技术—应用—社会”三层结构。' +
+      '七、说反思：预设在“贡献有价值的数据”这一环节学生产出质量不均，准备用范例支架分层；同时渗透网络安全与数字公民教育。';
+    finalText = state.transcript;
+  }
+  if(s === 'report'){
+    state.used.prep = 24*60;
+    state.used.speech = 14*60;
+    state.used.defense = 12*60;
+    state.audio.speech = '';
+  }
+  go(s);
+  if(s === 'speech'){
+    renderTranscript(true);
+    timers[s].start();
+  }
+  if(s === 'defense'){ timers[s].start(); }
+})();
+</script>
+</body>
+</html>
